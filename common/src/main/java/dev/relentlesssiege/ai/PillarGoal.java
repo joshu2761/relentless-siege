@@ -116,7 +116,9 @@ public class PillarGoal extends Goal {
     }
 
     private boolean wantsToClimb(LivingEntity target) {
-        double dy = target.getY() - this.mob.getY();
+        // Measure from the block the mob stands on, not its current height, so a jump does not cancel the goal.
+        int base = this.placeAt != null ? this.placeAt.getY() : this.mob.blockPosition().getY();
+        double dy = target.getY() - base;
         double dx = target.getX() - this.mob.getX();
         double dz = target.getZ() - this.mob.getZ();
         return dy > 1.5 && dx * dx + dz * dz < 16.0;
